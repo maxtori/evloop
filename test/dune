@@ -1,0 +1,37 @@
+(library
+ (name sources)
+ (modules sources)
+ (libraries evloop unix threads.posix))
+
+(executable
+ (name test_loop)
+ (modules test_loop)
+ (libraries sources evloop))
+
+(executable
+ (name test_lwt)
+ (modules test_lwt)
+ (optional)
+ (libraries sources evloop evloop.lwt lwt lwt.unix))
+
+(executable
+ (name test_eio)
+ (modules test_eio)
+ (optional)
+ (libraries sources evloop evloop.eio eio eio_main))
+
+; JS: everything is the host loop's; the program must still link and run.
+(executable
+ (name test_js)
+ (modules test_js)
+ (modes js wasm)
+ (libraries evloop))
+
+(cram
+ (deps
+  test_loop.exe
+  test_lwt.exe
+  test_eio.exe
+  test_js.bc.js
+  test_js.bc.wasm.js
+  (glob_files_rec test_js.bc.wasm.assets/**)))

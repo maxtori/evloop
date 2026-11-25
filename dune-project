@@ -1,0 +1,17 @@
+(lang dune 3.25)
+(name evloop)
+(generate_opam_files true)
+(source (github maxtori/evloop))
+(license MIT)
+(authors "maxtori")
+(maintainers "maxtori")
+(homepage https://github.com/maxtori/evloop)
+(bug_reports https://github.com/maxtori/evloop/issues)
+(documentation https://github.com/maxtori/evloop)
+
+(package
+ (name evloop)
+ (synopsis "Event loop for OCaml libraries with native backends, that JS runs for free")
+ (depends (ocaml (>= 4.12)))
+ (depopts lwt eio)
+ (conflicts (eio (< 0.2))))

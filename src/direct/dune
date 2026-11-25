@@ -1,0 +1,5 @@
+(library
+ (name evloop_direct)
+ (public_name evloop.direct)
+ (enabled_if (>= %{ocaml_version} 5.0))
+ (libraries evloop))

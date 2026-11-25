@@ -1,0 +1,12 @@
+(library
+ (name evloop)
+ (public_name evloop)
+ (libraries unix)
+ (foreign_stubs (language c) (names evloop_stubs))
+ (js_of_ocaml (javascript_files evloop_runtime.js))
+ (wasm_of_ocaml (wasm_files evloop_runtime.wat)))
+
+(install
+ (section libexec)
+ (package evloop)
+ (files localize.sh))

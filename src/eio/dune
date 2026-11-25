@@ -1,0 +1,5 @@
+(library
+ (name evloop_eio)
+ (public_name evloop.eio)
+ (optional)
+ (libraries evloop eio eio.unix))

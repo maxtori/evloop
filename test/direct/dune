@@ -1,0 +1,27 @@
+; Fibers (evloop.direct): OCaml 5 only.
+
+(executable
+ (name test_direct)
+ (modules test_direct)
+ (enabled_if (>= %{ocaml_version} 5.0))
+ (libraries sources evloop evloop.direct))
+
+(executable
+ (name test_js_direct)
+ (modules test_js_direct)
+ (modes js wasm)
+ (enabled_if (>= %{ocaml_version} 5.0))
+ (js_of_ocaml
+  (flags (:standard --effects=cps))
+  (build_runtime_flags (:standard --effects=cps)))
+ (wasm_of_ocaml
+  (flags (:standard --effects=cps)))
+ (libraries evloop.direct))
+
+(cram
+ (enabled_if (>= %{ocaml_version} 5.0))
+ (deps
+  test_direct.exe
+  test_js_direct.bc.js
+  test_js_direct.bc.wasm.js
+  (glob_files_rec test_js_direct.bc.wasm.assets/**)))

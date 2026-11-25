@@ -1,0 +1,5 @@
+(library
+ (name evloop_lwt)
+ (public_name evloop.lwt)
+ (optional)
+ (libraries evloop lwt lwt.unix))
